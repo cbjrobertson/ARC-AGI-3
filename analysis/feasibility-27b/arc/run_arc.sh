@@ -1,10 +1,10 @@
 #!/bin/bash
 # Play ARC-AGI-3 games with the frozen F1x harness and one locally served model.
-# Usage: run_arc.sh <tag> <hf_model_id> <revision> <games(comma-sep)> <n_passes> <max_actions> <run_name> [max_gen_tokens_per_game]
+# Usage: run_arc.sh <tag> <hf_model_id> <revision> <games(comma-sep)> <n_passes> <max_actions> <run_name> [max_gen_tokens_per_game] [max_concurrent_streams]
 # The served model is the only thing that changes between models. Text only (no images).
 # Games are played OFFLINE from pre-downloaded environment files; no ARC key reaches this process.
 set -euo pipefail
-TAG=$1; MODEL_ID=$2; REV=$3; GAMES=$4; NPASS=$5; MAXACT=$6; RUN=$7; MAXTOK=${8:-300000}
+TAG=$1; MODEL_ID=$2; REV=$3; GAMES=$4; NPASS=$5; MAXACT=$6; RUN=$7; MAXTOK=${8:-300000}; MAXCONC=${9:-0}
 HERE=$(cd "$(dirname "$0")" && pwd)
 HARNESS=/workspace/fz_harness
 VENV=/workspace/ARC-AGI-3/analysis/m2-winners-20261001/audit/dfranzen-repo/ARC3-Inference/.venv
@@ -15,6 +15,7 @@ NAME=fzmodel
 mkdir -p "$OUT" "$OUT/logs"
 NGAMES=$(echo "$GAMES" | tr ',' '\n' | grep -c .)
 CONC=$(( NGAMES * NPASS ))
+if [ "$MAXCONC" -gt 0 ] && [ "$CONC" -gt "$MAXCONC" ]; then CONC=$MAXCONC; fi
 
 # Strip every credential from this process and its children.
 unset ARC_API_KEY ARC_TOKEN HF_TOKEN HT_TOKEN OPENAI_API_KEY OPENROUTER_API_KEY || true
