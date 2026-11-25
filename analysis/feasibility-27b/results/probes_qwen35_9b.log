@@ -1,0 +1,10 @@
+[qwen35_9b] Wing: nested probe on true sequences (4s)
+[qwen35_9b] Wing: nested probe on 0-HMM sequences (87s)
+[qwen35_9b] Wing: Balcells reproduction (160s)
+[qwen35_9b] Wing: belief R2 0.997 (rows [8, 8, 8, 8, 8, 8, 8, 8]), NTP 0.864, 0HMM 0.994, dNTP +0.133, d0HMM +0.002, winfreq 0.984, shuffled -0.016, Balcells peak OLS 0.951
+[qwen35_9b] Arch: nested probe on true sequences (453s)
+[qwen35_9b] Arch: nested probe on 0-HMM sequences (592s)
+[qwen35_9b] Arch: Balcells reproduction (664s)
+/workspace/ARC-AGI-3/analysis/feasibility-27b/src/probes.py:167: UserWarning: torch.linalg.svd: During SVD computation with the selected cusolver driver, batches 0 failed to converge. A more accurate method will be used to compute the SVD as a fallback. Check doc at https://pytorch.org/docs/stable/generated/torch.linalg.svd.html (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/cuda/linalg/BatchLinearAlgebraLib.cpp:691.)
+  U, sv, Vt = torch.linalg.svd(Xt[tr] - mu, full_matrices=False)
+[qwen35_9b] Arch: belief R2 0.856 (rows [24, 8, 8, 24, 8, 4, 24, 8]), NTP 0.756, 0HMM 0.824, dNTP +0.100, d0HMM +0.032, winfreq 0.963, shuffled -0.030, Balcells peak OLS 0.117
