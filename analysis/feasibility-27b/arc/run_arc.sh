@@ -40,7 +40,7 @@ start_server() {
   done
   echo "vLLM not ready after 30 min"; return 1
 }
-stop_server() { kill "$(cat "$OUT/logs/${RUN}.vllm.pid")" 2>/dev/null || true; sleep 15; pkill -f "vllm serve $SNAP" 2>/dev/null || true; }
+stop_server() { local P; P=$(cat "$OUT/logs/${RUN}.vllm.pid" 2>/dev/null) || return 0; pkill -P "$P" 2>/dev/null || true; kill "$P" 2>/dev/null || true; sleep 15; kill -9 "$P" 2>/dev/null || true; }  # only this run's own server
 trap stop_server EXIT
 
 start_server
