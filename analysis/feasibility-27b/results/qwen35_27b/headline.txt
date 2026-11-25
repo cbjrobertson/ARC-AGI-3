@@ -1,0 +1,2 @@
+Wing: gate PASS (k_eff 6.7); R2 0.996 @row 16; dNTP +0.132; d0HMM +0.002
+Arch: gate PASS (k_eff 11.4); R2 0.883 @row 60; dNTP +0.127; d0HMM +0.062

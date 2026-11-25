@@ -1,0 +1,53 @@
+== forward 2026-11-25T17:02:22Z
+Loading weights:   0%|          | 0/851 [00:00<?, ?it/s]Loading weights:  62%|██████▏   | 530/851 [00:00<00:00, 5296.61it/s]Loading weights: 100%|██████████| 851/851 [00:00<00:00, 5599.05it/s]
+[qwen35_27b] loaded Qwen/Qwen3.5-27B in 39s; blocks=64; rows=[0, 4, 8, 12, 16, 20, 24, 28, 32, 36, 40, 44, 48, 52, 56, 60, 64]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+/workspace/venvs/fz27b/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+[qwen35_27b] Wing_hmm_s0: 42.1s, peak 53.4 GiB
+[qwen35_27b] Wing_hmm_s1: 7.1s, peak 53.4 GiB
+[qwen35_27b] Wing_hmm_s2: 7.1s, peak 53.4 GiB
+[qwen35_27b] Wing_hmm_s3: 7.1s, peak 53.4 GiB
+[qwen35_27b] Wing_hmm_s4: 7.1s, peak 53.4 GiB
+[qwen35_27b] Wing_hmm_s5: 7.1s, peak 53.4 GiB
+[qwen35_27b] Wing_hmm_s6: 7.1s, peak 53.4 GiB
+[qwen35_27b] Wing_hmm_s7: 7.1s, peak 53.4 GiB
+[qwen35_27b] Wing_zero_s0: 7.1s, peak 53.4 GiB
+[qwen35_27b] Wing_zero_s1: 7.1s, peak 53.4 GiB
+[qwen35_27b] Wing_zero_s2: 7.1s, peak 53.4 GiB
+[qwen35_27b] Wing_zero_s3: 7.1s, peak 53.4 GiB
+[qwen35_27b] Wing_zero_s4: 7.1s, peak 53.4 GiB
+[qwen35_27b] Wing_zero_s5: 7.1s, peak 53.4 GiB
+[qwen35_27b] Wing_zero_s6: 7.1s, peak 53.4 GiB
+[qwen35_27b] Wing_zero_s7: 7.1s, peak 53.4 GiB
+[qwen35_27b] Arch_hmm_s0: 7.1s, peak 53.4 GiB
+[qwen35_27b] Arch_hmm_s1: 7.1s, peak 53.4 GiB
+[qwen35_27b] Arch_hmm_s2: 7.1s, peak 53.4 GiB
+[qwen35_27b] Arch_hmm_s3: 7.1s, peak 53.4 GiB
+[qwen35_27b] Arch_hmm_s4: 7.1s, peak 53.4 GiB
+[qwen35_27b] Arch_hmm_s5: 7.1s, peak 53.4 GiB
+[qwen35_27b] Arch_hmm_s6: 7.1s, peak 53.4 GiB
+[qwen35_27b] Arch_hmm_s7: 7.1s, peak 53.4 GiB
+[qwen35_27b] Arch_zero_s0: 7.1s, peak 53.4 GiB
+[qwen35_27b] Arch_zero_s1: 7.1s, peak 53.4 GiB
+[qwen35_27b] Arch_zero_s2: 7.1s, peak 53.4 GiB
+[qwen35_27b] Arch_zero_s3: 7.1s, peak 53.4 GiB
+[qwen35_27b] Arch_zero_s4: 7.1s, peak 53.4 GiB
+[qwen35_27b] Arch_zero_s5: 7.1s, peak 53.4 GiB
+[qwen35_27b] Arch_zero_s6: 7.1s, peak 53.4 GiB
+[qwen35_27b] Arch_zero_s7: 7.1s, peak 53.4 GiB
+== convergence 2026-11-25T17:07:28Z
+qwen35_27b Wing: late KL_restr 0.0056, off-alpha 0.000, k_eff 6.716255412267234, gate True
+qwen35_27b Arch: late KL_restr 0.0122, off-alpha 0.001, k_eff 11.36088817030388, gate True
+== probes 2026-11-25T17:07:37Z
+[qwen35_27b] Wing: nested probe on true sequences (9s)
+[qwen35_27b] Wing: nested probe on 0-HMM sequences (253s)
+[qwen35_27b] Wing: Balcells reproduction (478s)
+[qwen35_27b] Wing: belief R2 0.996 (rows [16, 16, 16, 16, 16, 16, 16, 16]), NTP 0.864, 0HMM 0.993, dNTP +0.132, d0HMM +0.002, winfreq 0.977, shuffled -0.022, Balcells peak OLS 0.992
+[qwen35_27b] Arch: nested probe on true sequences (1043s)
+[qwen35_27b] Arch: nested probe on 0-HMM sequences (1287s)
+[qwen35_27b] Arch: Balcells reproduction (1512s)
+/workspace/ARC-AGI-3/analysis/feasibility-27b/src/probes.py:167: UserWarning: torch.linalg.svd: During SVD computation with the selected cusolver driver, batches 0 failed to converge. A more accurate method will be used to compute the SVD as a fallback. Check doc at https://pytorch.org/docs/stable/generated/torch.linalg.svd.html (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/cuda/linalg/BatchLinearAlgebraLib.cpp:691.)
+  U, sv, Vt = torch.linalg.svd(Xt[tr] - mu, full_matrices=False)
+[qwen35_27b] Arch: belief R2 0.883 (rows [60, 60, 60, 60, 60, 60, 60, 64]), NTP 0.756, 0HMM 0.821, dNTP +0.127, d0HMM +0.062, winfreq 0.969, shuffled -0.031, Balcells peak OLS 0.904
+== done 2026-11-25T17:44:12Z

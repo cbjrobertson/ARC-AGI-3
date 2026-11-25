@@ -13,6 +13,8 @@ OUT=/workspace/fz_arc_runs
 PORT=8001
 NAME=fzmodel
 mkdir -p "$OUT" "$OUT/logs"
+NGAMES=$(echo "$GAMES" | tr ',' '\n' | grep -c .)
+CONC=$(( NGAMES * NPASS ))
 
 # Strip every credential from this process and its children.
 unset ARC_API_KEY ARC_TOKEN HF_TOKEN HT_TOKEN OPENAI_API_KEY OPENROUTER_API_KEY || true
@@ -28,7 +30,7 @@ start_server() {
     --gpu-memory-utilization 0.92 --language-model-only --enable-prefix-caching \
     --default-chat-template-kwargs '{"preserve_thinking": true}' \
     --enable-auto-tool-choice --tool-call-parser qwen3_coder --reasoning-parser qwen3 \
-    --max-num-seqs "$NPASS" --seed 0 > "$SLOG" 2>&1 &
+    --max-num-seqs "$CONC" --seed 0 > "$SLOG" 2>&1 &
   echo $! > "$OUT/logs/${RUN}.vllm.pid"
   for i in $(seq 1 180); do
     if curl -sf "http://127.0.0.1:$PORT/v1/models" > /dev/null; then echo "vLLM ready after $((i*10))s"; return 0; fi
@@ -68,7 +70,7 @@ T0=$(date +%s)
 "$VENV/bin/inference-taaf-run" --game "$GAMES" --environments-dir "$ENVS" \
   --experiments-dir "$OUT" --run-name "$RUN" \
   --max-actions "$MAXACT" --max-generated-tokens-per-game "$MAXTOK" --max-runtime-minutes 600 \
-  --n-passes "$NPASS" --concurrent-jobs "$NPASS" \
+  --n-passes "$NPASS" --concurrent-jobs "$CONC" \
   --agent inference --model "$NAME" --analyzer-timeout 900 \
   --deployment-target inline --deployment-wait --save-request-logs 2>&1 | tee "$OUT/logs/${RUN}.run.log"
 echo "wallclock_s=$(( $(date +%s) - T0 ))" | tee -a "$OUT/logs/${RUN}.run.log"
