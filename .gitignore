@@ -98,3 +98,6 @@ Thumbs.db
 /solvers/**/.per_game_cards.pkl
 /analysis/**/.runtime-cache/
 /analysis/**/.uv-cache/
+analysis/**/.ipynb_checkpoints/
+
+CLAUDE.md
