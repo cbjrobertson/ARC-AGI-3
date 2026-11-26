@@ -21,11 +21,14 @@ for tag, lab, col in M:
 for a in ax[:2]:
     a.set_xscale("log"); a.set_xlabel("token position (window centre)"); a.grid(axis="y", color="#e5e5e5", lw=0.6)
 ax[0].axhline(0, color="#999999", lw=0.8)
-ax[0].set_title("Arch: belief surplus over NTP (ΔR²_NTP)", fontsize=9)
-ax[1].set_yscale("log"); ax[1].set_title("Arch: KL to ideal predictor", fontsize=9)
-ax[2].set_yscale("log"); ax[2].set_xlabel("ΔR²_NTP"); ax[2].set_ylabel("KL (nats)")
+ax[0].set_title("a. Map: belief decoded beyond NTP", fontsize=9)
+ax[0].set_ylabel("ΔR²_NTP (higher = more map)")
+ax[1].set_yscale("log"); ax[1].set_title("b. Prediction: KL to ideal predictor", fontsize=9)
+ax[1].set_ylabel("KL, nats (log scale; lower = better)")
+ax[2].set_yscale("log"); ax[2].set_xlabel("ΔR²_NTP (from a)"); ax[2].set_ylabel("KL, nats (from b)")
 r = np.corrcoef(xs_all, ys_all)[0, 1]
-ax[2].set_title(f"each point = one model × window; r(ΔR², log KL) = {r:.2f}", fontsize=9)
+ax[2].set_title(f"c. Map vs prediction (dot = model × window); r = {r:.2f}", fontsize=9)
 h, l = ax[0].get_legend_handles_labels(); fig.legend(h, l, frameon=False, fontsize=8, loc="lower center", ncol=5)
+fig.suptitle("Arch process, by context window", fontsize=10)
 fig.tight_layout(rect=(0, 0.07, 1, 1)); fig.savefig(f"{R}/figures/map_vs_kl_over_context.png", dpi=200)
 print("r =", round(r, 3), "n =", len(xs_all))
