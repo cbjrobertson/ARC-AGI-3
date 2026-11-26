@@ -16,7 +16,7 @@ RES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "results")
 FIG = os.path.join(RES, "figures")
 COLORS = ["#257de0", "#f47230", "#00b894"]  # categorical slots 1-3, fixed order
 TEXT, TEXT2, GRID = "#191919", "#666666", "#e5e5e5"
-LABEL = {"qwen35_9b": "Qwen3.5-9B", "qwen35_27b": "Qwen3.5-27B", "qwen38_27b": "Qwen3.8-27B"}
+LABEL = {"qwen35_9b": "Qwen3.5-9B", "qwen35_4b": "Qwen3.5-4B", "qwen35_08b": "Qwen3.5-0.8B", "qwen35_27b": "Qwen3.5-27B", "qwen38_27b": "Qwen3.8-27B"}
 plt.rcParams.update({"font.size": 9, "axes.edgecolor": TEXT2, "axes.labelcolor": TEXT, "xtick.color": TEXT2,
                      "ytick.color": TEXT2, "axes.spines.top": False, "axes.spines.right": False})
 

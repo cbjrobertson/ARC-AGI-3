@@ -1,0 +1,51 @@
+== forward 2026-11-26T08:32:19Z
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 6989.01it/s]
+[qwen35_08b] loaded Qwen/Qwen3.5-0.8B in 7s; blocks=24; rows=[0, 4, 8, 12, 16, 20, 24]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+/workspace/venvs/fz27b/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+[qwen35_08b] Wing_hmm_s0: 34.5s, peak 3.8 GiB
+[qwen35_08b] Wing_hmm_s1: 0.6s, peak 3.8 GiB
+[qwen35_08b] Wing_hmm_s2: 0.6s, peak 3.8 GiB
+[qwen35_08b] Wing_hmm_s3: 0.6s, peak 3.8 GiB
+[qwen35_08b] Wing_hmm_s4: 0.6s, peak 3.8 GiB
+[qwen35_08b] Wing_hmm_s5: 0.6s, peak 3.8 GiB
+[qwen35_08b] Wing_hmm_s6: 0.6s, peak 3.8 GiB
+[qwen35_08b] Wing_hmm_s7: 0.6s, peak 3.8 GiB
+[qwen35_08b] Wing_zero_s0: 0.6s, peak 3.8 GiB
+[qwen35_08b] Wing_zero_s1: 0.6s, peak 3.8 GiB
+[qwen35_08b] Wing_zero_s2: 0.6s, peak 3.8 GiB
+[qwen35_08b] Wing_zero_s3: 0.6s, peak 3.8 GiB
+[qwen35_08b] Wing_zero_s4: 0.6s, peak 3.8 GiB
+[qwen35_08b] Wing_zero_s5: 0.6s, peak 3.8 GiB
+[qwen35_08b] Wing_zero_s6: 0.6s, peak 3.8 GiB
+[qwen35_08b] Wing_zero_s7: 0.6s, peak 3.8 GiB
+[qwen35_08b] Arch_hmm_s0: 0.6s, peak 3.8 GiB
+[qwen35_08b] Arch_hmm_s1: 0.6s, peak 3.8 GiB
+[qwen35_08b] Arch_hmm_s2: 0.6s, peak 3.8 GiB
+[qwen35_08b] Arch_hmm_s3: 0.6s, peak 3.8 GiB
+[qwen35_08b] Arch_hmm_s4: 0.6s, peak 3.8 GiB
+[qwen35_08b] Arch_hmm_s5: 0.6s, peak 3.8 GiB
+[qwen35_08b] Arch_hmm_s6: 0.6s, peak 3.8 GiB
+[qwen35_08b] Arch_hmm_s7: 0.6s, peak 3.8 GiB
+[qwen35_08b] Arch_zero_s0: 0.6s, peak 3.8 GiB
+[qwen35_08b] Arch_zero_s1: 0.6s, peak 3.8 GiB
+[qwen35_08b] Arch_zero_s2: 0.6s, peak 3.8 GiB
+[qwen35_08b] Arch_zero_s3: 0.6s, peak 3.8 GiB
+[qwen35_08b] Arch_zero_s4: 0.6s, peak 3.8 GiB
+[qwen35_08b] Arch_zero_s5: 0.6s, peak 3.8 GiB
+[qwen35_08b] Arch_zero_s6: 0.6s, peak 3.8 GiB
+[qwen35_08b] Arch_zero_s7: 0.6s, peak 3.8 GiB
+== convergence 2026-11-26T08:33:24Z
+qwen35_08b Wing: late KL_restr 0.0188, off-alpha 0.003, k_eff 4.196915972996182, gate True
+qwen35_08b Arch: late KL_restr 0.0922, off-alpha 0.006, k_eff <1, gate False
+== probes 2026-11-26T08:33:34Z
+[qwen35_08b] Wing: nested probe on true sequences (1s)
+[qwen35_08b] Wing: nested probe on 0-HMM sequences (13s)
+[qwen35_08b] Wing: Balcells reproduction (18s)
+[qwen35_08b] Wing: belief R2 0.991 (rows [12, 12, 12, 12, 12, 12, 12, 12]), NTP 0.864, 0HMM 0.989, dNTP +0.127, d0HMM +0.001, winfreq 0.961, shuffled -0.016, Balcells peak OLS 0.995
+[qwen35_08b] Arch: nested probe on true sequences (33s)
+[qwen35_08b] Arch: nested probe on 0-HMM sequences (45s)
+[qwen35_08b] Arch: Balcells reproduction (50s)
+[qwen35_08b] Arch: belief R2 0.779 (rows [16, 16, 16, 16, 16, 16, 16, 16]), NTP 0.756, 0HMM 0.777, dNTP +0.023, d0HMM +0.002, winfreq 0.936, shuffled -0.031, Balcells peak OLS 0.873
+== done 2026-11-26T08:34:40Z

@@ -5,7 +5,7 @@ import os
 import sys
 
 RES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "results")
-LABEL = {"qwen35_9b": "Qwen3.5-9B (pipeline check)", "qwen35_27b": "Qwen3.5-27B", "qwen38_27b": "Qwen3.8-27B"}
+LABEL = {"qwen35_9b": "Qwen3.5-9B", "qwen35_4b": "Qwen3.5-4B", "qwen35_08b": "Qwen3.5-0.8B", "qwen35_27b": "Qwen3.5-27B", "qwen38_27b": "Qwen3.8-27B"}
 
 
 def k(x):

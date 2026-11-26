@@ -1,0 +1,17 @@
+benchmark: seeds_qwen35_4b_sb26
+solver:    inference
+games:     1
+passes:    3
+runs:      3 (won: 0)
+started:   2026-11-26 09:06:32
+ended:     2026-11-26 09:17:23
+duration:  10m 51s
+mean score:    0.00
+median score:  0.00
+total actions: 450
+total tokens:  81082
+generated tokens/sec: 124.51 (job wallclock)
+total wallclock: 1237.8s
+
+per-game (mean across passes):
+  sb26-7fbdac44: score=0.00, levels=0.0/8, actions=150, tokens=27027

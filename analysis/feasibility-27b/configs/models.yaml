@@ -12,3 +12,8 @@ model_b:
   revision: 37561816e66b5b9153b1b64c10968c18c1e6f4a0
   bf16_gb: 55.6
 hardware: {gpu: "1x NVIDIA A100 80GB PCIe", precision: bf16, cuda_visible_devices: "0"}
+# Size ladder added 2026-11-26 at the user's request (confounded by size; for context only). Verified via HF API.
+ladder:
+  - {id: Qwen/Qwen3.5-9B, revision: c202236235762e1c871ad0ccb60c8ee5ba337b9a, bf16_gb: 19.3, tag: qwen35_9b}
+  - {id: Qwen/Qwen3.5-4B, revision: 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a, bf16_gb: 9.3, tag: qwen35_4b}
+  - {id: Qwen/Qwen3.5-0.8B, revision: 2fc06364715b967f1860aea9cf38778875588b17, bf16_gb: 1.8, tag: qwen35_08b}
